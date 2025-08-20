@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Keluarga Lestiyant — Website Kecil Kita</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+  <style>
+    :root{--soft:#9aa0b4;--text:#e9ecf5;--accent:#8a7bff;--accent2:#ff7bbf;}
+    body{margin:0;background:#0f1222;color:var(--text);font-family:Poppins,sans-serif;line-height:1.6}
+    header{text-align:center;padding:60px 20px 30px}
+    .title{font-family:"Playfair Display",serif;font-size:clamp(28px,5vw,48px);margin:0 0 10px}
+    .subtitle{color:var(--soft);max-width:700px;margin:0 auto}
+    nav{display:flex;justify-content:center;gap:24px;padding:16px 20px;background:rgba(255,255,255,.05);position:sticky;top:0;z-index:100;backdrop-filter:blur(8px)}
+    nav a{color:var(--text);text-decoration:none;font-weight:500;font-size:15px;transition:color .2s}
+    nav a:hover{color:var(--accent2)}
+    nav a.active{color:var(--accent2);font-weight:600;border-bottom:2px solid var(--accent2);padding-bottom:2px}
+    .container{width:min(1100px,92vw);margin:24px auto 80px}
+    .grid{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+    .card{background:rgba(255,255,255,.05);border-radius:16px;padding:18px}
+    .who{display:flex;align-items:center;gap:12px}
+    .avatar{width:54px;height:54px;border-radius:50%;overflow:hidden}
+    .avatar img{width:100%;height:100%;object-fit:cover}
+    .name{font-weight:600;font-size:18px}
+    .meta{font-size:13px;color:var(--soft)}
+    .badge{margin-left:auto;font-size:11px;background:rgba(255,255,255,.1);padding:4px 8px;border-radius:999px}
+    .row{display:flex;justify-content:space-between;margin:8px 0}
+    .big{font-size:20px;font-weight:600}
+    .small{font-size:13px;color:var(--soft)}
+    .countdown{display:flex;gap:10px;flex-wrap:wrap}
+    .pill{background:rgba(255,255,255,.06);padding:6px 10px;border-radius:10px;min-width:70px;text-align:center}
+    .pill .num{display:block;font-weight:600;font-size:16px}
+    .bar{height:6px;background:rgba(255,255,255,.08);border-radius:999px;margin-top:6px;overflow:hidden}
+    .bar>span{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));width:0%}
+    .note{font-size:12px;color:var(--soft);margin-top:4px}
+    .story{margin-top:12px;font-size:14px;color:var(--soft);background:rgba(255,255,255,.04);padding:10px 12px;border-radius:12px}
+    /* Galeri */
+    .gallery-intro{margin:40px 0 20px;font-size:15px;color:var(--soft);text-align:center;line-height:1.7}
+    .gallery{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+    figure{margin:0}
+    figure img{width:100%;height:180px;object-fit:cover;border-radius:12px;border:1px solid rgba(255,255,255,.1)}
+    figure figcaption{text-align:center;font-size:12px;color:var(--soft);margin-top:4px}
+    footer{text-align:center;color:var(--soft);padding:40px 20px;font-size:13px}
+    html{scroll-behavior:smooth}
+
+    /* Fade-in animasi */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+<header>
+  <h1 class="title">Keluarga Lestiyant</h1>
+  <p class="subtitle">Website hangat untuk Aldo, Nanda, Bunda, dan Ayah. Ada cerita singkat, countdown ulang tahun, dan galeri kenangan kita.</p>
+</header>
+
+<!-- Navigasi -->
+<nav>
+  <a href="#profiles">Profil</a>
+  <a href="#gallery">Galeri</a>
+</nav>
+
+<main class="container">
+  <!-- PROFIL -->
+  <section class="grid" id="profiles">
+    <!-- Aldo -->
+    <article class="card" data-person='{"name":"Aldo Adhe Lestiyant","born":"1997-10-26"}'>
+      <div class="who">
+        <div class="avatar"><img src="https://picsum.photos/seed/aldo/200" alt="Aldo"></div>
+        <div><div class="name">Aldo Adhe Lestiyant</div><div class="meta">Lahir: 26 Okt 1997</div></div>
+        <span class="badge">Saya</span>
+      </div>
+      <div class="row"><div><div class="small">Usia</div><div class="big" data-age></div></div><div><div class="small">Ultah</div><div class="big" data-next></div></div></div>
+      <div class="countdown" data-ctn>
+        <div class="pill"><span class="num" data-d></span>hari</div>
+        <div class="pill"><span class="num" data-h></span>jam</div>
+        <div class="pill"><span class="num" data-m></span>menit</div>
+        <div class="pill"><span class="num" data-s></span>detik</div>
+      </div>
+      <div class="bar"><span data-bar></span></div>
+      <div class="note" data-note></div>
+      <div class="story"><p>Aldo adalah anak pertama yang penuh semangat. Suka teknologi dan selalu menjaga kehangatan keluarga kecilnya.</p></div>
+    </article>
+
+    <!-- Nanda -->
+    <article class="card" data-person='{"name":"Nanda Putri Lestiyant","born":"2000-01-02"}'>
+      <div class="who">
+        <div class="avatar"><img src="https://picsum.photos/seed/nanda/200" alt="Nanda"></div>
+        <div><div class="name">Nanda Putri Lestiyant</div><div class="meta">Lahir: 02 Jan 2000</div></div>
+        <span class="badge">Adik</span>
+      </div>
+      <div class="row"><div><div class="small">Usia</div><div class="big" data-age></div></div><div><div class="small">Ultah</div><div class="big" data-next></div></div></div>
+      <div class="countdown" data-ctn>
+        <div class="pill"><span class="num" data-d></span>hari</div>
+        <div class="pill"><span class="num" data-h></span>jam</div>
+        <div class="pill"><span class="num" data-m></span>menit</div>
+        <div class="pill"><span class="num" data-s></span>detik</div>
+      </div>
+      <div class="bar"><span data-bar></span></div>
+      <div class="note" data-note></div>
+      <div class="story"><p>Nanda adalah adik perempuan yang lembut hati, penuh perhatian, dan selalu membawa keceriaan di rumah.</p></div>
+    </article>
+
+    <!-- Bunda -->
+    <article class="card" data-person='{"name":"Irwana Jumiati","born":"1979-06-08"}'>
+      <div class="who">
+        <div class="avatar"><img src="https://picsum.photos/seed/bunda/200" alt="Bunda"></div>
+        <div><div class="name">Irwana Jumiati</div><div class="meta">Lahir: 08 Jun 1979</div></div>
+        <span class="badge">Bunda</span>
+      </div>
+      <div class="row"><div><div class="small">Usia</div><div class="big" data-age></div></div><div><div class="small">Ultah</div><div class="big" data-next></div></div></div>
+      <div class="countdown" data-ctn>
+        <div class="pill"><span class="num" data-d></span>hari</div>
+        <div class="pill"><span class="num" data-h></span>jam</div>
+        <div class="pill"><span class="num" data-m></span>menit</div>
+        <div class="pill"><span class="num" data-s></span>detik</div>
+      </div>
+      <div class="bar"><span data-bar></span></div>
+      <div class="note" data-note></div>
+      <div class="story"><p>Bunda Irwana adalah ibu yang penyayang, tabah, dan selalu menjadi sumber semangat untuk anak-anaknya.</p></div>
+    </article>
+
+    <!-- Ayah -->
+    <article class="card" data-person='{"name":"Yuli Istiantoro","born":"1975-07-19"}'>
+      <div class="who">
+        <div class="avatar"><img src="https://picsum.photos/seed/ayah/200" alt="Ayah"></div>
+        <div><div class="name">Yuli Istiantoro</div><div class="meta">Lahir: 19 Jul 1975</div></div>
+        <span class="badge">Ayah</span>
+      </div>
+      <div class="row"><div><div class="small">Usia</div><div class="big" data-age></div></div><div><div class="small">Ultah</div><div class="big" data-next></div></div></div>
+      <div class="countdown" data-ctn>
+        <div class="pill"><span class="num" data-d></span>hari</div>
+        <div class="pill"><span class="num" data-h></span>jam</div>
+        <div class="pill"><span class="num" data-m></span>menit</div>
+        <div class="pill"><span class="num" data-s></span>detik</div>
+      </div>
+      <div class="bar"><span data-bar></span></div>
+      <div class="note" data-note></div>
+      <div class="story"><p>Ayah Yuli adalah sosok bijaksana, pekerja keras, dan teladan bagi keluarga kecil ini.</p></div>
+    </article>
+  </section>
+
+  <!-- GALERI -->
+  <section id="gallery">
+    <h2 class="title" style="font-size:28px;text-align:center;margin-top:40px">Galeri Kenangan</h2>
+    <p class="gallery-intro">Ini adalah kumpulan 50 momen acak yang mewakili cerita kebersamaan keluarga Lestiyant.</p>
+
+    <div class="gallery">
+      <!-- contoh 5 foto, lanjutkan sampai 50 -->
+      <figure><img src="https://picsum.photos/seed/fam1/600/400" alt="Foto 1"><figcaption>Momen santai</figcaption></figure>
+      <figure><img src="https://picsum.photos/seed/fam2/600/400" alt="Foto 2"><figcaption>Liburan</figcaption></figure>
+      <figure><img src="https://picsum.photos/seed/fam3/600/400" alt="Foto 3"><figcaption>Tertawa</figcaption></figure>
+      <figure><img src="https://picsum.photos/seed/fam4/600/400" alt="Foto 4"><figcaption>Kebersamaan</figcaption></figure>
+      <figure><img src="https://picsum.photos/seed/fam5/600/400" alt="Foto 5"><figcaption>Hari spesial</figcaption></figure>
+    </div>
+  </section>
+</main>
+
+<footer>
+  Dibuat dengan ❤ untuk keluarga Lestiyant
+</footer>
+
+<script>
+  const MONTHS_ID=["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"];
+  const pad=n=>String(n).padStart(2,'0');
+  function formatDateID(dt){return `${pad(dt.getDate())} ${MONTHS_ID[dt.getMonth()]} ${dt.getFullYear()}`}
+  function getNextBirthday(born,now=new Date()){const b=new Date(born);let next=new Date(now.getFullYear(),b.getMonth(),b.getDate());if(next<now)next.setFullYear(next.getFullYear()+1);return next}
+  function getAge(born,now=new Date()){const b=new Date(born);let age=now.getFullYear()-b.getFullYear();if(now<b.setFullYear(now.getFullYear()))age--;return age}
+  function diffParts(target,now=new Date()){let ms=target-now;if(ms<0)ms=0;const s=Math.floor(ms/1000);return{days:Math.floor(s/86400),hours:Math.floor((s%86400)/3600),mins:Math.floor((s%3600)/60),secs:s%60}}
+  function yearProgress(born,now=new Date()){const b=new Date(born);let last=new Date(now.getFullYear(),b.getMonth(),b.getDate());let next=new Date(now.getFullYear(),b.getMonth(),b.getDate());if(now>=next)next.setFullYear(next.getFullYear()+1);else last.setFullYear(last.getFullYear()-1);return ((now-last)/(next-last))*100}
+  function bootPersonCard(card){
+    const data=JSON.parse(card.getAttribute('data-person'));
+    const ageEl=card.querySelector('[data-age]');
+    const nextEl=card.querySelector('[data-next]');
+    const dEl=card.querySelector('[data-d]');
+    const hEl=card.querySelector('[data-h]');
+    const mEl=card.querySelector('[data-m]');
+    const sEl=card.querySelector('[data-s]');
+    const barEl=card.querySelector('[data-bar]');
+    const noteEl=card.querySelector('[data-note]');
+    function update(){
+      const now=new Date();
+      const age=getAge(data.born,now);
+      const next=getNextBirthday(data.born,now);
+      const diff=diffParts(next,now);
+      ageEl.textContent=age+" th";
+      nextEl.textContent=formatDateID(next);
+      dEl.textContent=diff.days;hEl.textContent=pad(diff.hours);mEl.textContent=pad(diff.mins);sEl.textContent=pad(diff.secs);
+      barEl.style.width=yearProgress(data.born,now).toFixed(2)+"%";
+      noteEl.textContent=diff.days===0&&diff.hours===0&&diff.mins===0&&diff.secs===0?`Selamat ulang tahun, ${data.name.split(" ")[0]} 🎉`:`Menuju ${age+1} th lagi: ${diff.days} hari.`;
+    }
+    update();setInterval(update,1000);
+  }
+  document.querySelectorAll('.card[data-person]').forEach(bootPersonCard);
+
+  // Highlight menu aktif
+  const sections = document.querySelectorAll("section[id]");
+  const navLinks = document.querySelectorAll("nav a");
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        navLinks.forEach(link=>{
+          link.classList.remove("active");
+          if(link.getAttribute("href") === `#${entry.target.id}`){
+            link.classList.add("active");
+          }
+        });
+      }
+    });
+  }, {threshold:0.5});
+  sections.forEach(sec=>observer.observe(sec));
+
+  // Animasi fade-in
+  const fadeItems = document.querySelectorAll(".card, .gallery figure");
+  fadeItems.forEach(el => el.classList.add("fade-in"));
+  const fadeObserver = new IntersectionObserver((entries, obs) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        obs.unobserve(entry.target);
+      }
+    });
+  }, {threshold: 0.2});
+  fadeItems.forEach(el => fadeObserver.observe(el));
+</script>
+</body>
+</html>
